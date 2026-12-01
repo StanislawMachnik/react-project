@@ -1,6 +1,6 @@
 import { Link, useNavigate} from "react-router";
 
-export default function Navigation({ isLoggedIn, onToggleLogin, flashcardCount = 0 }) {
+function Navigation({ isLoggedIn, onToggleLogin, flashcardCount = 0 }) {
     const navigate = useNavigate();
 
     const toggleClick = () => {
@@ -32,3 +32,4 @@ export default function Navigation({ isLoggedIn, onToggleLogin, flashcardCount =
         </div>
     )
 }
+export default Navigation;

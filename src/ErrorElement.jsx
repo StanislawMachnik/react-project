@@ -1,6 +1,6 @@
 import { Link, useRouteError } from 'react-router';
 
-export default function ErrorElement() {
+function ErrorElement() {
   const error = useRouteError();
 
   return (
@@ -11,3 +11,4 @@ export default function ErrorElement() {
     </div>
   );
 }
+export default ErrorElement;
