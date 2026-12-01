@@ -8,7 +8,7 @@ import Navigation from './components/Navigation.jsx'
 import ErrorElement from './ErrorElement.jsx'
 import { useState } from 'react'
 
-export default function App() {
+function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [flashcardsCount, setFlashcardsCount] = useState(0);
 
@@ -58,3 +58,4 @@ export default function App() {
 
   return <RouterProvider router={router} />
 }
+export default App;
