@@ -1,4 +1,4 @@
-function Deck(){
+function Deck({deck, setDeck}){
     return(
         <div>
             <h1>Talia</h1>

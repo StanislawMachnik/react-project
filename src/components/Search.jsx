@@ -1,22 +1,54 @@
 import { useRef, useState } from 'react';
-function Search(){
+function Search({isLoggedIn, deck, setDeck}){
     const inputRef = useRef();
     const [wordData, setWordData] = useState(null);
+    const [message, setMessage] = useState("");
 
     const submit = async (e) => {
         e.preventDefault();
         
         const searchedWord = inputRef.current.value;
         if(!searchedWord.trim()){
-            return
+            return;
         }
 
+        setWordData(null);
+        setMessage("");
+
         const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${searchedWord}`);
+
+        if(!response.ok){
+            setMessage("Nie znaleziono takiego słowa!");
+            return;
+        }
+
         const data = await response.json();
 
-        console.log(data)
-        setWordData(data[0])
+        console.log(data);
+        setWordData(data[0]);
     };
+
+    const addDeck = () => {
+        if(!isLoggedIn){
+            alert("Musisz być zalogowany aby dodać fiszkę do talii!");
+            return;
+        }
+        
+        if(!wordData){
+            return;
+        }
+
+        const newCard = {
+            id: wordData.word,
+            word: wordData.word,
+            definition: wordData.meanings[0]?.definitions[0]?.definition || "Brak definicji"
+        }
+
+        const updateDeck = [...deck, newCard];
+        setDeck(updateDeck);
+        localStorage.setItem("userDeck", JSON.stringify(updateDeck));
+        alert(`Dodano "${wordData.word}" do talii`);
+    }
 
     return (
         <div>
@@ -36,10 +68,13 @@ function Search(){
                             <p><strong>{meaning.partOfSpeech}:</strong> {meaning.definitions[0].definition}</p>
                         </div>
                     ))}
+
+                    <button onClick={addDeck} style={{ marginTop: "5vh"}}>
+                        Dodaj do mojej talii
+                    </button>
                 </div>
             )}
         </div>
-        //dopisanie wyjątku gdy pole jest puste lub nie ma takiego słowa
     );
 }
 export default Search;
