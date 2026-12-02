@@ -10,7 +10,10 @@ import { useState } from 'react'
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [deck, setDeck] = useState([]);
+ const [deck, setDeck] = useState(() => {
+    const savedDeck = localStorage.getItem("userDeck");
+    return savedDeck ? JSON.parse(savedDeck) : [];
+  });
 
   let flashcardsCount = 0;
   if(isLoggedIn){
@@ -55,7 +58,7 @@ function App() {
       element: (
         <>
           <Navigation isLoggedIn={isLoggedIn} onToggleLogin={toggleLogin} flashcardCount={flashcardsCount} />
-          <LearningMode deck={deck}/>
+          <LearningMode isLoggedIn={isLoggedIn} deck={deck}/>
         </>
       ),
     },
