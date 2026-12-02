@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-function LearningMode( {isLoggedIn, deck} ){
+function LearningMode( {isLoggedIn, deck, setDeck} ){
     const [currentIndex, setCurrentIndex] = useState(0)
     const [isFlipped, setIsFlipped] = useState(false);
 
@@ -28,6 +28,21 @@ function LearningMode( {isLoggedIn, deck} ){
         setIsFlipped(false);
         setCurrentIndex((prevIndex) => (prevIndex + 1) % deck.length);
     }
+
+    const checkboxChange = (e) => {
+            const isChecked = e.target.checked;
+            console.log(`Karta "${currentCard.word}" ukończona:`, isChecked);
+
+            const updateDeck = deck.map((card, index) => {
+                if(index === currentIndex){
+                    return { ...card, completed: isChecked };
+                }
+                return card;
+            });
+
+            setDeck(updateDeck);
+            localStorage.setItem("userDeck", JSON.stringify(updatedDeck));
+        }
     
     return(
         <div>
@@ -47,6 +62,13 @@ function LearningMode( {isLoggedIn, deck} ){
                 ) : (
                     <p>(Kliknij, aby odkryć)</p>
                 )}
+            </div>
+
+            <div>
+                <label>
+                    <input type="checkbox" checked={currentCard.completed || false} onChange={checkboxChange}/>
+                    - ukończone
+                </label>
             </div>
 
             <button onClick={next}>

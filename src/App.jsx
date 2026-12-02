@@ -40,7 +40,7 @@ function App() {
       element: (
         <>
           <Navigation isLoggedIn={isLoggedIn} onToggleLogin={toggleLogin} flashcardCount={flashcardsCount} />
-          <Profile />
+          <Profile isLoggedIn={isLoggedIn} deck={deck}/>
         </>
       ),
     },
@@ -58,7 +58,7 @@ function App() {
       element: (
         <>
           <Navigation isLoggedIn={isLoggedIn} onToggleLogin={toggleLogin} flashcardCount={flashcardsCount} />
-          <LearningMode isLoggedIn={isLoggedIn} deck={deck}/>
+          <LearningMode isLoggedIn={isLoggedIn} deck={deck} setDeck={setDeck} />
         </>
       ),
     },
