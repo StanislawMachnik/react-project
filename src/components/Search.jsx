@@ -38,6 +38,12 @@ function Search({isLoggedIn, deck, setDeck}){
             return;
         }
 
+        const isInDeck = deck.some(card => card.id === wordData.word);
+        if (isInDeck) {
+            alert(`"${wordData.word}" jest już w twojej talii`);
+            return;
+        }
+
         const newCard = {
             id: wordData.word,
             word: wordData.word,

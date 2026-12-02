@@ -11,7 +11,11 @@ import { useState } from 'react'
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [deck, setDeck] = useState([]);
-  const [flashcardsCount, setFlashcardsCount] = useState(deck.length);
+
+  let flashcardsCount = 0;
+  if(isLoggedIn){
+    flashcardsCount = deck.length;
+  }
 
   const toggleLogin = () => {
     setIsLoggedIn(!isLoggedIn);
@@ -42,7 +46,7 @@ function App() {
       element: (
         <>
           <Navigation isLoggedIn={isLoggedIn} onToggleLogin={toggleLogin} flashcardCount={flashcardsCount} />
-          <Deck deck={deck} setDeck={setDeck}/>
+          <Deck deck={deck} setDeck={setDeck} isLoggedIn={isLoggedIn}/>
         </>
       ),
     },
