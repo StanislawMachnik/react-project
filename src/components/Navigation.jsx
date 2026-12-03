@@ -11,25 +11,25 @@ function Navigation({ isLoggedIn, onToggleLogin, flashcardCount = 0 }) {
         }
     };
     return(
-        <div>
-            <nav>
-                <Link to="/" style={{margin: "5vh"}}>Szukaj</Link>
-                <Link to="/talia" style={{margin: "5vh"}}>Moja talia: ({flashcardCount})</Link>
-                <Link to="/nauka" style={{margin: "5vh"}}>Tryb nauki</Link>
+        <nav>
+            <div className="nav-links">
+                <Link to="/" className="nav-link">Szukaj</Link>
+                <Link to="/talia" className="nav-link">Moja talia: ({flashcardCount})</Link>
+                <Link to="/nauka" className="nav-link">Tryb nauki</Link>
                 
-                {isLoggedIn ? (<Link to="/profil" style={{margin: "5vh"}}>Profil</Link>) : 
+                {isLoggedIn ? (<Link to="/profil" className="nav-link">Profil</Link>) : 
                 (
-                    <span style={{margin: "5vh", color: "gray", cursor: "not-allowed"}}>
+                    <span>
                         Profil (zaloguj się)
                     </span>
                 )}
-            </nav>
+            </div>
             <div>
-                <button onClick={toggleClick}>
+                <button onClick={toggleClick} className="nav-btn">
                     {isLoggedIn ? 'Wyloguj' : 'Zaloguj'}
                 </button>
             </div>
-        </div>
+        </nav>
     )
 }
 export default Navigation;

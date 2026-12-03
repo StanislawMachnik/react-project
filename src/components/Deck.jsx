@@ -4,9 +4,9 @@ function Deck( {deck, setDeck, isLoggedIn} ){
 
     if (!isLoggedIn) {
         return (
-            <div>
-                <h2>Twoja talia!</h2>
-                <p>Musisz być zalogowany aby przeglądać swoją talię</p>
+            <div className="page-card">
+                <h2 className="page-title">Twoja talia!</h2>
+                <p className="page-text">Musisz być zalogowany aby przeglądać swoją talię</p>
             </div>
         );
     }
@@ -36,33 +36,33 @@ function Deck( {deck, setDeck, isLoggedIn} ){
     }
 
     return(
-        <div>
-            <h2>Twoja talia!</h2>
+        <div className="page-card">
+            <h2 className="page-title">Twoja talia!</h2>
             {deck.length === 0 ? (
                 <h4>Twoja talia jest na razie pusta</h4>
             ) : (
-                <ul>
+                <ul className="deck-list">
                     {deck.map(card => (
-                        <li key={card.id} style={{ marginBottom: "2.5vh", borderBottom: "1px solid white", paddingBottom: "1vh" }}>
-                            <p><strong>{card.word}</strong></p>
-                            <p>{card.definition}</p>
+                        <li key={card.id} className="flashcard-box">
+                            <p className="page-text"><strong>{card.word}</strong></p>
+                            <p className="page-text">{card.definition}</p>
 
                             {card.note && (
-                                <p style={{fontStyle: "italic" }}>
-                                    <strong>Twój przypis:</strong> 
+                                <p className="page-text">
+                                    <strong><i>Twój przypis:</i></strong> 
                                     <br></br>
                                     {card.note}
                                 </p>
                             )}
 
-                            <div style={{ marginTop: "1vh" }}>
-                                <input type="text" placeholder="Dodaj własny przypis..." defaultValue={card.note} onChange={e => noteChange(card.id, e.target.value)}/>
-                                <button onClick={() => saveNote(card.id)}>
+                            <div className="card-action-container">
+                                <input type="text" className="text-input" placeholder="Dodaj własny przypis..." defaultValue={card.note} onChange={e => noteChange(card.id, e.target.value)}/>
+                                <button className="next-btn" onClick={() => saveNote(card.id)}>
                                     Zapisz przypis
                                 </button>
                             </div>
 
-                            <button onClick={() => deleteCard(card.id)} style={{ backgroundColor: "#ff4d4d", color: "white", cursor: "pointer" }}>
+                            <button className="next-btn delete-btn"onClick={() => deleteCard(card.id)} style={{ backgroundColor: "#ff4d4d", color: "white", cursor: "pointer" }}>
                                 Usuń 
                             </button>
                         </li>

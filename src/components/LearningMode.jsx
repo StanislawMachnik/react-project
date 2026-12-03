@@ -6,18 +6,18 @@ function LearningMode( {isLoggedIn, deck, setDeck} ){
 
     if(!isLoggedIn){
         return(
-            <div>
-                <h2>Tryb nauki</h2>
-                <p>Musisz być zalogowany aby rozpocząć naukę</p>
+            <div className="page-card">
+                <h2 className="page-title">Tryb nauki</h2>
+                <p className="page-text">Musisz być zalogowany aby rozpocząć naukę</p>
             </div>
         );
     }
 
     if(!deck || deck.length === 0){
         return (
-            <div>
-                <h2>Tryb nauki</h2>
-                <p>Twoja talia jest pusta, dodaj coś aby rozpocząć naukę</p>
+            <div className="page-card">
+                <h2 className="page-title">Tryb nauki</h2>
+                <p className="page-text">Twoja talia jest pusta, dodaj coś aby rozpocząć naukę</p>
             </div>
         );
     }
@@ -41,37 +41,37 @@ function LearningMode( {isLoggedIn, deck, setDeck} ){
             });
 
             setDeck(updateDeck);
-            localStorage.setItem("userDeck", JSON.stringify(updatedDeck));
+            localStorage.setItem("userDeck", JSON.stringify(updateDeck));
         }
     
     return(
-        <div>
-            <h2>Tryb nauki</h2>
-            <p>Karta {currentIndex + 1} z {deck.length}</p>
+        <div className="page-card">
+            <h2 className="page-title">Tryb nauki</h2>
+            <p className="page-text">Karta {currentIndex + 1} z {deck.length}</p>
 
-            <div onClick={() => setIsFlipped(!isFlipped)}>
-                <h3>{currentCard.word}</h3>
+            <div className="flashcard-box" onClick={() => setIsFlipped(!isFlipped)}>
+                <h3 className="flashcard-word">{currentCard.word}</h3>
                 
                 {isFlipped ? (
                     <div>
-                        <p><strong>Definicja:</strong> {currentCard.definition}</p>
+                        <p className="page-text"><strong>Definicja:</strong> {currentCard.definition}</p>
                         {currentCard.note && (
-                            <p><strong>Twój przypis:</strong> {currentCard.note}</p>
+                            <p className="page-text"><strong>Twój przypis:</strong> {currentCard.note}</p>
                         )}
                     </div>
                 ) : (
-                    <p>(Kliknij, aby odkryć)</p>
+                    <p className="page-text">(Kliknij, aby odkryć)</p>
                 )}
             </div>
 
-            <div>
+            <div className="checkbox-label">
                 <label>
                     <input type="checkbox" checked={currentCard.completed || false} onChange={checkboxChange}/>
                     - ukończone
                 </label>
             </div>
 
-            <button onClick={next}>
+            <button className="next-btn" onClick={next}>
                 Następna karta
             </button>
         </div>

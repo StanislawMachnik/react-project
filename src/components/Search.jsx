@@ -57,25 +57,25 @@ function Search({isLoggedIn, deck, setDeck}){
     }
 
     return (
-        <div>
+        <div className="page-card">
             <h2>Wyszukiwarka słów</h2>
-            <form onSubmit={submit}>
-                <input type="text" placeholder="Wpisz słowo po angielsku..." ref={inputRef}/>
-                <button type="submit">Szukaj</button>
+            <form onSubmit={submit} className="search-form">
+                <input type="text" className="text-input" placeholder="Wpisz słowo po angielsku..." ref={inputRef}/>
+                <button type="submit" className="next-btn">Szukaj</button>
             </form>
 
             {wordData && (
-                <div>
-                    <p><strong>{wordData.word}</strong> {wordData.phonetic}</p>
+                <div className="search-result-container">
+                    <p className="page-text"><strong>{wordData.word}</strong> {wordData.phonetic}</p>
 
                     <h4>Znaczenia:</h4>
                     {wordData.meanings.map((meaning, index) => (
-                        <div key={index}>
-                            <p><strong>{meaning.partOfSpeech}:</strong> {meaning.definitions[0].definition}</p>
+                        <div key={index} className="meaning-container">
+                            <p className="page-text"><strong>{meaning.partOfSpeech}:</strong> {meaning.definitions[0].definition}</p>
                         </div>
                     ))}
 
-                    <button onClick={addDeck} style={{ marginTop: "5vh"}}>
+                    <button onClick={addDeck} className="primary-btn full-width-btn">
                         Dodaj do mojej talii
                     </button>
                 </div>
