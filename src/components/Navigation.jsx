@@ -25,7 +25,7 @@ function Navigation({ isLoggedIn, onToggleLogin, flashcardCount = 0 }) {
                 )}
             </div>
             <div>
-                <button onClick={toggleClick} className="nav-btn">
+                <button onClick={toggleClick} className="nav-btn next-btn">
                     {isLoggedIn ? 'Wyloguj' : 'Zaloguj'}
                 </button>
             </div>

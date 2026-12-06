@@ -44,7 +44,7 @@ function Deck( {deck, setDeck, isLoggedIn} ){
                 <ul className="deck-list">
                     {deck.map(card => (
                         <li key={card.id} className="flashcard-box">
-                            <p className="page-text"><strong>{card.word}</strong></p>
+                            <h3><strong>{card.word}</strong></h3>
                             <p className="page-text">{card.definition}</p>
 
                             {card.note && (
