@@ -191,3 +191,23 @@ nav {
     font-style: oblique;
     font-weight: bold;
 }
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 1.5vh;
+        padding: 2vh;
+    }
+
+    .nav-links, .nav-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 2vw;
+    }
+
+    .page-card {
+        width: 90vw;
+        max-width: 90vw;
+        padding: 3vh 4vw;
+        margin: 3vh auto;
+    }
+}
