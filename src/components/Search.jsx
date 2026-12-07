@@ -9,7 +9,7 @@ function Search({isLoggedIn, deck, setDeck}){
         e.preventDefault();
         
         const searchedWord = inputRef.current.value;
-        if(!searchedWord.trim()){
+        if (!searchedWord.trim()) {
             return;
         }
 
@@ -17,19 +17,25 @@ function Search({isLoggedIn, deck, setDeck}){
         setWordData(null);
         setMessage("");
 
-        const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${searchedWord}`);
+        try {
+            const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${searchedWord}`);
 
-        if(!response.ok){
-            setMessage("Nie znaleziono takiego słowa!");
-            setIsLoading(false);
-            return;
+            if (!response.ok) {
+                setMessage("Nie znaleziono takiego słowa!");
+                alert(message);
+                return; 
+            }
+
+            const data = await response.json();
+            setWordData(data[0]);
+        } 
+        catch (error) {
+            setMessage("Błąd połączenia z siecią lub CORS");
+            alert(message);
+        } 
+        finally {
+            setIsLoading(false); 
         }
-
-        const data = await response.json();
-
-        console.log(data);
-        setWordData(data[0]);
-        setIsLoading(false);
     };
 
     const addDeck = () => {
@@ -65,7 +71,7 @@ function Search({isLoggedIn, deck, setDeck}){
             <h1>Wyszukiwarka słów</h1>
             <form onSubmit={submit} className="search-form">
                 <input type="text" className="text-input" placeholder="Wpisz słowo po angielsku..." ref={inputRef} disabled={isLoading}/>
-                <button type="submit" className="next-btn">
+                <button type="submit" className="next-btn" disabled={isLoading}>
                     {isLoading ? "Ładowanie..." : "Szukaj"}
                 </button>
             </form>
