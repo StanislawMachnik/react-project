@@ -5,7 +5,7 @@ function Deck( {deck, setDeck, isLoggedIn} ){
     if (!isLoggedIn) {
         return (
             <div className="page-card">
-                <h2 className="page-title">Twoja talia!</h2>
+                <h1 className="page-title">Twoja talia!</h1>
                 <p className="page-text">Musisz być zalogowany aby przeglądać swoją talię</p>
             </div>
         );
@@ -37,7 +37,7 @@ function Deck( {deck, setDeck, isLoggedIn} ){
 
     return(
         <div className="page-card">
-            <h2 className="page-title">Twoja talia!</h2>
+            <h1 className="page-title">Twoja talia!</h1>
             {deck.length === 0 ? (
                 <h4>Twoja talia jest na razie pusta</h4>
             ) : (
@@ -48,11 +48,10 @@ function Deck( {deck, setDeck, isLoggedIn} ){
                             <p className="page-text">{card.definition}</p>
 
                             {card.note && (
-                                <p className="page-text">
-                                    <strong><i>Twój przypis:</i></strong> 
-                                    <br></br>
-                                    {card.note}
-                                </p>
+                                <>
+                                    <h3><i>Twój przypis:</i></h3> 
+                                    <p className='page-text'>{card.note}</p>
+                                </>
                             )}
 
                             <div className="card-action-container">
@@ -62,7 +61,7 @@ function Deck( {deck, setDeck, isLoggedIn} ){
                                 </button>
                             </div>
 
-                            <button className="next-btn delete-btn"onClick={() => deleteCard(card.id)} style={{ backgroundColor: "#ff4d4d", color: "white", cursor: "pointer" }}>
+                            <button className="next-btn delete-btn" onClick={() => deleteCard(card.id)} style={{ backgroundColor: "#ff4d4d", color: "white", cursor: "pointer" }}>
                                 Usuń 
                             </button>
                         </li>

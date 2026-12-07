@@ -1,6 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
+    font-family: "Quicksand", Arial;
     background-color: #121212;
     color: #e0e0e0;
     min-height: 100vh;
@@ -11,7 +12,8 @@ body {
 
 nav {
     background-color: #1f1f1f;
-    padding: 2vh 3vw;
+    padding-left: 3vw;
+    padding-right: 3vw;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -36,6 +38,7 @@ nav {
     font-size: 1.8vh;
     cursor: pointer;
     transition: background 0.2s;
+    font-weight: bolder;
 }
 
 .nav-link:hover, .nav-btn:hover {
@@ -62,7 +65,6 @@ nav {
 }
 
 .page-title {
-    font-size: 3.5vh;
     margin: auto;
     margin-top: 0;
     margin-bottom: 2.5vh;
@@ -71,7 +73,7 @@ nav {
 }
 
 .page-text {
-    font-size: 2vh;
+    font-size: 2.25vh;
     line-height: 1.5;
     color: #b0b0b0;
     overflow-wrap: break-word;
@@ -190,6 +192,10 @@ nav {
     color: #2ecc71;
     font-style: oblique;
     font-weight: bold;
+}
+.nav-link-active{
+    color: #3498db;
+    border-color: #3498db;
 }
 @media (max-width: 768px) {
     nav {

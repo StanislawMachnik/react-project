@@ -2,7 +2,7 @@ function Profile({ isLoggedIn, deck }) {
     if (!isLoggedIn) {
         return (
             <div className="page-card">
-                <h2 className="page-title">Profil użytkownika</h2>
+                <h1 className="page-title">Profil użytkownika</h1>
                 <p className="page-text">Musisz się zalogować aby zobaczyć profil</p>
             </div>
         );
@@ -13,7 +13,7 @@ function Profile({ isLoggedIn, deck }) {
 
     return (
         <div className="page-card">
-            <h2 className="page-title">Profil użytkownika</h2>
+            <h1 className="page-title">Profil użytkownika</h1>
             <p className="page-text">Witaj! Jesteś pomyślnie zalogowany</p>
             
             <div className="profile-stats">

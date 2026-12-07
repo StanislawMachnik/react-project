@@ -7,7 +7,7 @@ function LearningMode( {isLoggedIn, deck, setDeck} ){
     if(!isLoggedIn){
         return(
             <div className="page-card">
-                <h2 className="page-title">Tryb nauki</h2>
+                <h1 className="page-title">Tryb nauki</h1>
                 <p className="page-text">Musisz być zalogowany aby rozpocząć naukę</p>
             </div>
         );
@@ -16,7 +16,7 @@ function LearningMode( {isLoggedIn, deck, setDeck} ){
     if(!deck || deck.length === 0){
         return (
             <div className="page-card">
-                <h2 className="page-title">Tryb nauki</h2>
+                <h1 className="page-title">Tryb nauki</h1>
                 <p className="page-text">Twoja talia jest pusta, dodaj coś aby rozpocząć naukę</p>
             </div>
         );
@@ -46,7 +46,7 @@ function LearningMode( {isLoggedIn, deck, setDeck} ){
     
     return(
         <div className="page-card">
-            <h2 className="page-title">Tryb nauki</h2>
+            <h1 className="page-title">Tryb nauki</h1>
             <p className="page-text">Karta {currentIndex + 1} z {deck.length}</p>
 
             <div className="flashcard-box" onClick={() => setIsFlipped(!isFlipped)}>

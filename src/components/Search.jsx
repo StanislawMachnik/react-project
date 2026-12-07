@@ -3,6 +3,7 @@ function Search({isLoggedIn, deck, setDeck}){
     const inputRef = useRef();
     const [wordData, setWordData] = useState(null);
     const [message, setMessage] = useState("");
+    const [isLoading, setIsLoading] = useState(false)
 
     const submit = async (e) => {
         e.preventDefault();
@@ -12,6 +13,7 @@ function Search({isLoggedIn, deck, setDeck}){
             return;
         }
 
+        setIsLoading(true);
         setWordData(null);
         setMessage("");
 
@@ -19,6 +21,7 @@ function Search({isLoggedIn, deck, setDeck}){
 
         if(!response.ok){
             setMessage("Nie znaleziono takiego słowa!");
+            setIsLoading(false);
             return;
         }
 
@@ -26,6 +29,7 @@ function Search({isLoggedIn, deck, setDeck}){
 
         console.log(data);
         setWordData(data[0]);
+        setIsLoading(false);
     };
 
     const addDeck = () => {
@@ -58,10 +62,12 @@ function Search({isLoggedIn, deck, setDeck}){
 
     return (
         <div className="page-card">
-            <h2>Wyszukiwarka słów</h2>
+            <h1>Wyszukiwarka słów</h1>
             <form onSubmit={submit} className="search-form">
-                <input type="text" className="text-input" placeholder="Wpisz słowo po angielsku..." ref={inputRef}/>
-                <button type="submit" className="next-btn">Szukaj</button>
+                <input type="text" className="text-input" placeholder="Wpisz słowo po angielsku..." ref={inputRef} disabled={isLoading}/>
+                <button type="submit" className="next-btn">
+                    {isLoading ? "Ładowanie..." : "Szukaj"}
+                </button>
             </form>
 
             {wordData && (
