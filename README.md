@@ -5,33 +5,42 @@ Aplikacja internetowa typu SPA napisana w React umożliwiająca wyszukiwanie ang
 ## Funkcjonalności
 * **Wyszukiwarka słów (`Search.jsx`):** pobieranie definicji, fonetyki oraz części mowy z zewnętrznego API, walidacja pustych zapytań, stan ładowania i obsługa błędów
   
-  ![Wyszukiwarka słów i wynik z API](./docs/szukanie.png)
+  ![Wyszukiwarka słów i wynik z API](src/docs/szukanie.png)
 
-  * `submit` &rarr;
-  * `addDeck` &rarr;
+  * `submit` &rarr; Pobiera wpisane słowo (`inputRef.current.value.trim()`), przerywa działanie przy pustym ciągu, uruchamia stan ładowania (`setIsLoading(true)`) i czyści wcześniejsze wyniki/komunikaty. Następnie wysyła zapytanie fetch do API słownikowego, sprawdza `response.ok`, parsuje JSON-a i zapisuje wynik w `wordData`. W razie błędu wyświetla komunikat w `alert(...)`, a w finally zawsze wyłącza stan ładowania.
+  <br>
+  
+  * `addDeck` &rarr; Najpierw sprawdza czy użytkownik jest zalogowany (`isLoggedIn`) i czy istnieje `wordData`. Chroni przed duplikatami (`deck.some(card => card.id === wordData.word)`), buduje nowy obiekt fiszki (`id, word, definition`), aktualizuje stan deck i zapisuje zmienioną tablicę w localStorage pod kluczem `"userDeck"`.
 <br>
 
 * **Zarządzanie talią (`Deck.jsx`):** dodawanie fiszek bez duplikatów, dodawanie i zapisywanie własnych przypisów oraz usuwanie kart
 
-  ![Talia użytkownika z własnym przypisem](./docs/talia.png)
+  ![Talia użytkownika z własnym przypisem](src/docs/talia.png)
 
-  * `deleteCard (id)` &rarr;
-  * `noteChange(id, value)` &rarr;
-  * `saveNote(id)` &rarr;
-<br>
+  * `deleteCard (id)` &rarr; Usuwa z talii fiszkę o wskazanym `id` za pomocą `deck.filter(card => card.id !== id)`, odświeża stan `dec`k oraz synchronizuje zapis w `localStorage`.
+  <br>
+
+  * `noteChange(id, value)` &rarr; Zapisuje w lokalnym stanie `noteInput` aktualnie wpisywany tekst przypisu dla konkretnej fiszki (`[id]: value`), nie modyfikując jeszcze głównej talii przed kliknięciem zapisu.
+  <br>
+  
+  * `saveNote(id)` &rarr; Zatwierdza przypis dla wybranej fiszki. Przechodzi po `deck` metodą `.map(...)`, przypisuje do karty o danym id wartość z `noteInput[id]` (lub zachowuje dotychczasową notatkę), zapisuje   wynik w `deck` i `localStorage`, a na koniec wyświetla potwierdzenie.
+  <br>
 
 * **Tryb nauki (`LearningMode.jsx`):** odkrywanie definicji i przypisu po kliknięciu karty, przechodzenie między fiszkami oraz oznaczanie ich jako ukończone
 
-  ![Tryb nauki](./docs/tryb_nauki.png)
+  ![Tryb nauki](src/docs/tryb_nauki.png)
 
-  * `next()` &rarr;
-  * `checkboxChange` &rarr;
-  * Odwracanie karty (`onClick na .flashcard-box`) &rarr;
-<br>
+  * `next()` &rarr; Przełącza widok na następną fiszkę w talii (`(prevIndex + 1) % deck.length`) i resetuje odwrócenie karty (`setIsFlipped(false)`), aby kolejne słowo zaczynało od strony frontowej.
+  <br>
+  
+  * `checkboxChange` &rarr; Oznacza aktualną kartę jako ukończoną\nieukończoną (`e.target.checked`). Dopasowuje fiszkę po `card.id === currentCard.id`, aktualizuje pole `completed` i zapisuje nowy stan w `deck` oraz w `localStorage`.
+  <br>
+  
+  * Odwracanie karty (`onClick na .flashcard-box`) &rarr; Przełącza stan `isFlipped` i odsłaniaja definicję oraz ewentualny przypis użytkownika
 
 * **Profil i statystyki (`Profile.jsx`):** podgląd liczby ukończonych i nieukończonych fiszek dla zalogowanego użytkownika
 
-  ![Profil użytkownika i statystyki](./docs/profil.png)
+  ![Profil użytkownika i statystyki](src/docs/profil.png)
 
   * Logika zliczania : filtruje tablicę `deck` po `card.completed`
 <br>
