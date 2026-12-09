@@ -34,7 +34,7 @@ function LearningMode( {isLoggedIn, deck, setDeck} ){
             console.log(`Karta "${currentCard.word}" ukończona:`, isChecked);
 
             const updateDeck = deck.map((card) => {
-                if(card.id === currentIndex){
+                if(card.id === currentCard.id){
                     return { ...card, completed: isChecked };
                 }
                 return card;
