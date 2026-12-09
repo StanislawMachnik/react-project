@@ -8,8 +8,8 @@ function Search({isLoggedIn, deck, setDeck}){
     const submit = async (e) => {
         e.preventDefault();
         
-        const searchedWord = inputRef.current.value;
-        if (!searchedWord.trim()) {
+        const searchedWord = inputRef.current.value.trim();
+        if (!searchedWord) {
             return;
         }
 
