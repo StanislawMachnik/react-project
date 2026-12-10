@@ -96,6 +96,7 @@ Aplikacja internetowa typu SPA napisana w React umożliwiająca wyszukiwanie ang
     * `note` &rarr; własny przypis uzytkownika dodany w `Deck.jsx`, domyślnie `""`
     * `completed` &rarr; wartość logiczna oznaczająca czy karta została ukończona w `LearningMode.jsx`
     <br>
+    
     ![Struktura obiektu](src/docs/json.png)
 
 ## Informacja o logowaniu
