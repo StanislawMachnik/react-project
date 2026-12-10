@@ -22,7 +22,11 @@ function LearningMode( {isLoggedIn, deck, setDeck} ){
         );
     }
 
-    const currentCard = deck[currentIndex];
+    let safeIndex = currentIndex;
+        if(currentIndex >= deck.length){
+            safeIndex = 0;
+        }
+    const currentCard = deck[safeIndex];
 
     const next = () =>{
         setIsFlipped(false);
@@ -39,9 +43,10 @@ function LearningMode( {isLoggedIn, deck, setDeck} ){
                 }
                 return card;
             });
-
-            setDeck(updateDeck);
-            localStorage.setItem("userDeck", JSON.stringify(updateDeck));
+            if(updateDeck){
+                setDeck(updateDeck);
+                localStorage.setItem("userDeck", JSON.stringify(updateDeck));
+            }
         }
     
     return(

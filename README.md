@@ -58,9 +58,33 @@ Aplikacja internetowa typu SPA napisana w React umożliwiająca wyszukiwanie ang
   * **React Router** &rarr; obsługa nawigacji SPA między widokami, aktywnych ścieżek, przekierowań i obsługi błędów routingu
 
 ## Struktura projektu
-
+  ```text
+    src/
+    |-> components/
+    |   |- Navigation.jsx
+    |   |- Search.jsx 
+    |   |- LearningMode.jsx
+    |   |- Profile.jsx 
+    |-> docs/ 
+    |   |- profil.png
+    |   |- szukanie.png
+    |   |- talia.png
+    |   |- terminal.png
+    |   |- tryb_nauki.png
+    |-> App.jsx
+    |-> ErrorElement.jsx
+    |-> index.css
+    |-> main.jsx
+  ```
 ## Schemat komponentów
-
+  ```text
+    App.jsx (isLoggedIn, deck, setDeck)
+    |-> Navigation.jsx (isLoggedIn, onToggleLogin, flashcardCount)
+    |-> Search.jsx (isLoggedIn, deck, setDeck)
+    |-> Deck.jsx (deck, setDeck, isLoggedIn)
+    |-> LearningMode.jsx (isLoggedIn, deck, setDeck)
+    |-> Profile (isLoggedIn, deck)
+  ```
 ## Co było najtrudniejsze i zostało rozwiązane?
   * **Spójność danych w trybie nauki** &rarr; zmiana statusu ukończenia fiszki została oparta na `card.id`,dzięki czemu aktualizacja zawsze trafia w odpowiedni obiekt w `deck` i `localStorage`
 
@@ -73,8 +97,8 @@ Aplikacja internetowa typu SPA napisana w React umożliwiająca wyszukiwanie ang
 ## Instalacja i uruchomienie
   **1. Sklonuj repozytorium i wejdź do katalogu projektu:**
    ```bash
-    git clone <adres-repozytorium>
-    cd <nazwa-folderu>
+    git clone https://github.com/StanislawMachnik/react-project.git
+    cd [nazwa-folderu]
    ```
 
    **2. Zainstaluj wymagane zależności**
@@ -83,4 +107,7 @@ Aplikacja internetowa typu SPA napisana w React umożliwiająca wyszukiwanie ang
    ```
 
    **3. Otwórz w przeglądarce adres wyświetlony w terminalu**
-  
+  ```bash
+    npm run dev
+  ```
+  ![Przykładowy adres](src/docs/terminal.png)

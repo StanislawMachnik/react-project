@@ -54,16 +54,32 @@ function Search({isLoggedIn, deck, setDeck}){
             return;
         }
 
+        let definition = 'Brak definicji';
+
+        if(wordData.meanings && wordData.meanings[0]){
+            const newMeaning = wordData.meanings[0];
+
+            if(newMeaning.definitions && newMeaning.definitions[0]){
+                const newDefinition = newMeaning.definitions[0];
+
+                if(newDefinition.definition){
+                    definition = newDefinition.definition;
+                }
+            }
+        }
+
         const newCard = {
             id: wordData.word,
             word: wordData.word,
             definition: wordData.meanings[0]?.definitions[0]?.definition || "Brak definicji"
         }
+        if(newCard.word){
+            const updateDeck = [...deck, newCard];
+            setDeck(updateDeck);
 
-        const updateDeck = [...deck, newCard];
-        setDeck(updateDeck);
-        localStorage.setItem("userDeck", JSON.stringify(updateDeck));
-        alert(`Dodano "${wordData.word}" do talii`);
+            localStorage.setItem("userDeck", JSON.stringify(updateDeck));
+            alert(`Dodano "${wordData.word}" do talii`);
+        }
     }
 
     return (

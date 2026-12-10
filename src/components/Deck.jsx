@@ -13,8 +13,11 @@ function Deck( {deck, setDeck, isLoggedIn} ){
 
     const deleteCard = (id) => {
         const updateDeck = deck.filter(card => card.id !== id);
-        setDeck(updateDeck);
-        localStorage.setItem("userDeck", JSON.stringify(updateDeck));
+
+        if(updateDeck){
+            setDeck(updateDeck);
+            localStorage.setItem("userDeck", JSON.stringify(updateDeck));
+        }
     }
 
     const noteChange = (id, value) => {
@@ -24,15 +27,24 @@ function Deck( {deck, setDeck, isLoggedIn} ){
     const saveNote = (id) => {
         const updateDeck = deck.map(card => {
             if(card.id === id){
-                const newNote = noteInput[id] !== undefined ? noteInput[id] : (card.note || "");
+                let newNote = "";
+
+                if(noteInput[id] !== undefined){
+                    newNote = noteInput[id];
+                }
+                else if(card.note){
+                    newNote = noteInput[id];
+                }
                 return { ...card, note: newNote };
             }
             return card;
         });
 
-        setDeck(updateDeck);
-        localStorage.setItem("userDeck", JSON.stringify(updateDeck));
-        alert("Zapisano przypis");
+        if(updateDeck){
+            setDeck(updateDeck);
+            localStorage.setItem("userDeck", JSON.stringify(updateDeck));
+            alert("Zapisano przypis");
+        }
     }
 
     return(
