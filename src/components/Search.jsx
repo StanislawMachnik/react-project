@@ -68,11 +68,8 @@ function Search({isLoggedIn, deck, setDeck}){
             }
         }
 
-        const newCard = {
-            id: wordData.word,
-            word: wordData.word,
-            definition: wordData.meanings[0]?.definitions[0]?.definition || "Brak definicji"
-        }
+        const newCard = {id: wordData.word, word: wordData.word, definition: definition, note: "", completed: false}
+        
         if(newCard.word){
             const updateDeck = [...deck, newCard];
             setDeck(updateDeck);

@@ -10,7 +10,7 @@ Aplikacja internetowa typu SPA napisana w React umożliwiająca wyszukiwanie ang
   * `submit` &rarr; Pobiera wpisane słowo (`inputRef.current.value.trim()`), przerywa działanie przy pustym ciągu, uruchamia stan ładowania (`setIsLoading(true)`) i czyści wcześniejsze wyniki/komunikaty. Następnie wysyła zapytanie fetch do API słownikowego, sprawdza `response.ok`, parsuje JSON-a i zapisuje wynik w `wordData`. W razie błędu wyświetla komunikat w `alert(...)`, a w finally zawsze wyłącza stan ładowania.
   <br>
   
-  * `addDeck` &rarr; Najpierw sprawdza czy użytkownik jest zalogowany (`isLoggedIn`) i czy istnieje `wordData`. Chroni przed duplikatami (`deck.some(card => card.id === wordData.word)`), buduje nowy obiekt fiszki (`id, word, definition`), aktualizuje stan deck i zapisuje zmienioną tablicę w localStorage pod kluczem `"userDeck"`.
+  * `addDeck` &rarr; Najpierw sprawdza czy użytkownik jest zalogowany (`isLoggedIn`) i czy istnieje `wordData`. Chroni przed duplikatami (`deck.some(card => card.id === wordData.word)`), buduje nowy obiekt fiszki (`id, word, definition`), aktualizuje stan `deck` i zapisuje zmienioną tablicę w localStorage pod kluczem `"userDeck"`.
 <br>
 
 * **Zarządzanie talią (`Deck.jsx`):** dodawanie fiszek bez duplikatów, dodawanie i zapisywanie własnych przypisów oraz usuwanie kart
@@ -36,7 +36,7 @@ Aplikacja internetowa typu SPA napisana w React umożliwiająca wyszukiwanie ang
   * `checkboxChange` &rarr; Oznacza aktualną kartę jako ukończoną\nieukończoną (`e.target.checked`). Dopasowuje fiszkę po `card.id === currentCard.id`, aktualizuje pole `completed` i zapisuje nowy stan w `deck` oraz w `localStorage`.
   <br>
   
-  * Odwracanie karty (`onClick na .flashcard-box`) &rarr; Przełącza stan `isFlipped` i odsłaniaja definicję oraz ewentualny przypis użytkownika
+  * Odwracanie karty (`onClick na .flashcard-box`) &rarr; Przełącza stan `isFlipped` i odsłania definicję oraz ewentualny przypis użytkownika
 
 * **Profil i statystyki (`Profile.jsx`):** podgląd liczby ukończonych i nieukończonych fiszek dla zalogowanego użytkownika
 
@@ -63,9 +63,11 @@ Aplikacja internetowa typu SPA napisana w React umożliwiająca wyszukiwanie ang
     |-> components/
     |   |- Navigation.jsx
     |   |- Search.jsx 
+    |   |- Deck.jsx
     |   |- LearningMode.jsx
     |   |- Profile.jsx 
     |-> docs/ 
+    |   |- json.png
     |   |- profil.png
     |   |- szukanie.png
     |   |- talia.png
@@ -85,6 +87,20 @@ Aplikacja internetowa typu SPA napisana w React umożliwiająca wyszukiwanie ang
     |-> LearningMode.jsx (isLoggedIn, deck, setDeck)
     |-> Profile (isLoggedIn, deck)
   ```
+
+## Struktura obiektu fiszki w `localStorage`
+  * **Model obiektu**
+    * `id` &rarr; unikalny identyfikator
+    * `word` &rarr; słowo pobrane z API wyświetlane na karcie
+    * `definition` &rarr; definicja pobrana z API lub `"Brak definicji"`
+    * `note` &rarr; własny przypis uzytkownika dodany w `Deck.jsx`, domyślnie `""`
+    * `completed` &rarr; wartość logiczna oznaczająca czy karta została ukończona w `LearningMode.jsx`
+    <br>
+    ![Struktura obiektu](src/docs/json.png)
+
+## Informacja o logowaniu
+  * Logowanie działa tu w formie przełącznika stanu (`isLoggedIn`) bez zewnętrznego serwera i haseł
+
 ## Co było najtrudniejsze i zostało rozwiązane?
   * **Spójność danych w trybie nauki** &rarr; zmiana statusu ukończenia fiszki została oparta na `card.id`,dzięki czemu aktualizacja zawsze trafia w odpowiedni obiekt w `deck` i `localStorage`
 
@@ -98,7 +114,7 @@ Aplikacja internetowa typu SPA napisana w React umożliwiająca wyszukiwanie ang
   **1. Sklonuj repozytorium i wejdź do katalogu projektu:**
    ```bash
     git clone https://github.com/StanislawMachnik/react-project.git
-    cd [nazwa-folderu]
+    cd react-project
    ```
 
    **2. Zainstaluj wymagane zależności**
