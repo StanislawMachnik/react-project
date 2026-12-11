@@ -4,14 +4,28 @@ function Search({isLoggedIn, deck, setDeck}){
     const [wordData, setWordData] = useState(null);
     const [message, setMessage] = useState("");
     const [isLoading, setIsLoading] = useState(false)
+    const timeRef = useRef(0);
 
     const submit = async (e) => {
         e.preventDefault();
         
+        if(isLoading){
+            return;
+        }
+
         const searchedWord = inputRef.current.value.trim();
         if (!searchedWord) {
             return;
         }
+        
+        const now = Date.now();
+        const requestTime = now - timeRef.current;
+
+        if(requestTime < 1000){
+            return;
+        }
+
+        timeRef.current = now;
 
         setIsLoading(true);
         setWordData(null);
@@ -21,17 +35,19 @@ function Search({isLoggedIn, deck, setDeck}){
             const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${searchedWord}`);
 
             if (!response.ok) {
-                setMessage("Nie znaleziono takiego słowa!");
-                alert(message);
-                return; 
+                const errorNotFound = 'Nie znaleziono takiego słowa!';
+                setMessage(errorNotFound);
+                alert(errorNotFound);
+                return;
             }
 
             const data = await response.json();
             setWordData(data[0]);
         } 
         catch (error) {
-            setMessage("Błąd połączenia z siecią lub CORS");
-            alert(message);
+            const errorConnection = 'Błąd połączenia z siecią lub CORS';
+            setMessage(errorConnection);
+            alert(errorConnection);
         } 
         finally {
             setIsLoading(false); 
